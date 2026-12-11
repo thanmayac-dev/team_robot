@@ -13,8 +13,8 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='hp',
-    maintainer_email='sheba110507@gmail.com',
+    maintainer='thanmaya',
+    maintainer_email='thanmaya@todo.todo',
     description='TODO: Package description',
     license='TODO: License declaration',
     extras_require={
@@ -23,9 +23,9 @@ setup(
         ],
     },
     entry_points={
-    'console_scripts': [
-        'serial_bridge = follow_me_robot.serial_bridge:main',
-        'brain_node = follow_me_robot.brain_node:main',
-    ],
-},
+        'console_scripts': [
+            'serial_bridge = follow_me_robot.serial_bridge:main',
+            'brain_node = follow_me_robot.brain_node:main',
+        ],
+    },
 )

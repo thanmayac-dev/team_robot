@@ -1,7 +1,7 @@
-
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Float32, Bool
+
 
 class BrainNode(Node):
 
@@ -11,6 +11,7 @@ class BrainNode(Node):
         self.distance = None
         self.ir_detected = False
 
+        # Subscribe to ultrasonic sensor
         self.ultrasonic_sub = self.create_subscription(
             Float32,
             '/ultrasonic',
@@ -18,6 +19,7 @@ class BrainNode(Node):
             10
         )
 
+        # Subscribe to IR sensor
         self.ir_sub = self.create_subscription(
             Bool,
             '/ir',
@@ -25,7 +27,8 @@ class BrainNode(Node):
             10
         )
 
-        self.timer = self.create_timer(1.0, self.check_obstacle)
+        self.timer = self.create_timer(
+            1.0, self.check_obstacle)
 
         self.get_logger().info('Brain node started!')
 
@@ -45,7 +48,9 @@ class BrainNode(Node):
         else:
             self.get_logger().info('CLEAR')
 
+
 def main(args=None):
+
     rclpy.init(args=args)
 
     node = BrainNode()
@@ -54,6 +59,7 @@ def main(args=None):
 
     node.destroy_node()
     rclpy.shutdown()
+
 
 if __name__ == '__main__':
     main()

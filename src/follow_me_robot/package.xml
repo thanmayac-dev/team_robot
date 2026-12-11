@@ -4,7 +4,7 @@
   <name>follow_me_robot</name>
   <version>0.0.0</version>
   <description>TODO: Package description</description>
-  <maintainer email="sheba110507@gmail.com">hp</maintainer>
+  <maintainer email="thanmaya@todo.todo">thanmaya</maintainer>
   <license>TODO: License declaration</license>
 
   <depend>rclpy</depend>
